@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Spesial Untukmu 💌</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&family=Gloria+Hallelujah&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-decor">
+        <div class="floating-stickers"></div>
+    </div>
+
+    <div class="annoying-container" id="annoying-stage">
+        <!-- Stage 1: The Dodging Button -->
+        <div class="stage" id="stage-1">
+            <div class="sticker-header">😜</div>
+            <h2>Ada kejutan buat kamu!</h2>
+            <p>Klik tombol di bawah ini ya...</p>
+            <button id="dodge-start-btn" class="btn primary">KLIK AKU! ✨</button>
+        </div>
+
+        <!-- Stage 2: The Fake Loader -->
+        <div class="stage" id="stage-2" style="display: none;">
+            <div class="sticker-header">⚙️</div>
+            <h2>Lagi siapin kejutannya...</h2>
+            <div class="loader-bar-container">
+                <div class="loader-bar" id="fake-loader"></div>
+            </div>
+            <p id="loader-status">Menganalisis kadar keimutan... (99%)</p>
+        </div>
+
+        <!-- Stage 3: The Mini Captcha -->
+        <div class="stage" id="stage-3" style="display: none;">
+            <div class="captcha-box glass">
+                <h3>Verifikasi "Orang Cantik" 💅</h3>
+                <p>Pilih hal yang paling kamu pengenin sekarang:</p>
+                <div class="captcha-grid">
+                    <div class="captcha-item" onclick="toggleCaptcha(this)">Seblak Level 10 🌶️</div>
+                    <div class="captcha-item" onclick="toggleCaptcha(this)">Boba Sugar 100% 🧋</div>
+                    <div class="captcha-item" onclick="toggleCaptcha(this)">Duit Transferan 💸</div>
+                    <div class="captcha-item" onclick="toggleCaptcha(this)">Pelukan Hangat 🤗</div>
+                </div>
+                <button class="btn primary" onclick="verifyCaptcha()">Verifikasi ❤️</button>
+            </div>
+        </div>
+
+        <!-- Stage 4: Mini Envelope 1 -->
+        <div class="stage" id="stage-4" style="display: none;">
+            <div class="mini-envelope glass" onclick="nextStage(4, 5)">
+                <span>📩</span>
+                <p>Klik aku!</p>
+            </div>
+            <p>Eh? Kok kecil?</p>
+        </div>
+
+        <!-- Stage 5: Mini Envelope 2 -->
+        <div class="stage" id="stage-5" style="display: none;">
+            <div class="mini-envelope glass" style="transform: scale(0.5);" onclick="openFinal()">
+                <span>📩</span>
+                <p>Klik lagi!</p>
+            </div>
+            <p>Makin kecil?? Sabar yaaa... 😂</p>
+        </div>
+    </div>
+
+    <div class="envelope-wrapper" id="actual-envelope-wrapper" style="display: none;">
+        <div id="envelope" class="envelope close">
+            <div class="front flap"></div>
+            <div class="front pocket"></div>
+            <div id="letter" class="letter">
+                <div class="letter-pages">
+                    <!-- Letter content stays mostly same but with added annoyance -->
+                    <!-- Page 1: Hero -->
+                    <div class="page active" id="page-1">
+                        <div class="sticker-header">🐱✨</div>
+                        <h1>Akhirnya Kebuka!</h1>
+                        <p>Susah ya? Hehe. Emang gitu kalo mau dapetin yang berharga. 🦖</p>
+                        <button class="btn primary" onclick="nextPage()">Lanjut Baca 📜</button>
+                    </div>
+
+                    <!-- Page 2: Love Meter -->
+                    <div class="page" id="page-2">
+                        <h2 class="title">Love Meter 🌡️</h2>
+                        <div class="meter-container">
+                            <p>Masih sayang ngga abis dikerjain tadi? 😂</p>
+                            <input type="range" min="0" max="100" value="50" class="slider" id="love-slider">
+                            <div id="meter-feedback" class="meter-text">Lumayan lah... 🙄</div>
+                        </div>
+                        <div class="nav-btns">
+                            <button class="btn secondary" onclick="prevPage()">Kembali</button>
+                            <button class="btn primary" onclick="nextPage()">Lanjut</button>
+                        </div>
+                    </div>
+
+                    <!-- Page 3 & 4 remain similar -->
+                    <!-- Page 3: Story -->
+                    <div class="page" id="page-3">
+                        <h2 class="title">Dosa-Dosa Kita 📜</h2>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <span class="date">PDKT:</span> Waktu aku jaim & kamu pura-pura ngga butuh.
+                            </div>
+                            <div class="timeline-item">
+                                <span class="date">First Date:</span> Makan belepotan tapi tetep cantik. 🍔
+                            </div>
+                            <div class="timeline-item">
+                                <span class="date">Ngambek:</span> Luluh sama seblak. Dasar kiyowo! 🌶️
+                            </div>
+                        </div>
+                        <div class="nav-btns">
+                            <button class="btn secondary" onclick="prevPage()">Kembali</button>
+                            <button class="btn primary" onclick="nextPage()">Next</button>
+                        </div>
+                    </div>
+
+                    <!-- Page 4: Rayuan -->
+                    <div class="page" id="page-4">
+                        <h2 class="title">Rayuan Maut 💘</h2>
+                        <div class="letter-text-box">
+                            <p id="dynamic-letter">Kamu tuh kayak kalsium. Penting banget buat masa depanku. Eaaa!</p>
+                        </div>
+                        <button id="generate-letter" class="btn primary">Ganti Rayuan</button>
+                        <div class="nav-btns">
+                            <button class="btn secondary" onclick="prevPage()">Kembali</button>
+                            <button class="btn primary" onclick="nextPage()">Terakhir</button>
+                        </div>
+                    </div>
+
+                    <!-- Page 5: Confirmation -->
+                    <div class="page" id="page-5">
+                        <h2 class="title">Last Question 💍</h2>
+                        <p>Maukah kamu temenin aku seumur hidup?</p>
+                        <div class="poll-buttons">
+                            <button class="btn yes-btn" onclick="sayYes()">YUK GAS! 🚗💨</button>
+                            <button class="btn no-btn" id="no-btn" onmouseover="dodge()">Ogah 😜</button>
+                        </div>
+                        <div id="chatty-bubble" class="chat-bubble">Ngga bisa lari kamu!</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hearts">
+                <div class="heart a1"></div>
+            </div>
+        </div>
+        <div id="reset" class="reset">
+            <button id="open-envelope-btn" class="btn primary main-open-btn">Buka Amplop Akhir 💌</button>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-btn">&times;</span>
+            <h2 id="modal-title">EITSSS! 🛑</h2>
+            <p id="modal-text">Hampir aja! Kebahagiaan kamu adalah tanggung jawabku. 🤗</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
